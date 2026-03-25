@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Issues Tracker | Assignment-05</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="login-container" id="login-page">
+        <div class="login-card">
+            <div class="header">
+                <img src="assets/github-logo.png" alt="Logo" class="github-logo-img">
+                <h1>GitHub Issues Tracker</h1>
+                <p>Sign in to manage your issues</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter Username" required>
+                    <span class="hint">Default: admin</span>
+                </div>
+                <div class="input-group highlight-box">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter Password" required>
+                    <span class="hint">Default: admin123</span>
+                </div>
+                <button type="submit" class="sign-in-btn">Sign In</button>
+            </form>
+            <div class="separator"><span>OR</span></div>
+            <div class="demo-credentials-box">
+                <p>Demo Credentials:</p>
+                <p>Username: admin</p>
+                <p>Password: admin123</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-container hidden" id="dashboard-page">
+        <nav class="navbar">
+            <div class="nav-left">
+                <i class="fab fa-github"></i>
+                <span>GitHub Issues Tracker</span>
+            </div>
+            <div class="nav-right">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search issues...">
+                </div>
+                <button class="search-btn-nav" id="search-btn">Search</button>
+            </div>
+        </nav>
+
+        <main class="content">
+            <div class="tabs-container">
+                <div class="status-tabs">
+                    <button class="tab active" data-status="all">All</button>
+                    <button class="tab" data-status="open">Open</button>
+                    <button class="tab" data-status="closed">Closed</button>
+                </div>
+            </div>
+
+            <div class="issue-header-bar">
+                <div class="issue-title-info">
+                    <div class="issue-icon-circle">
+                        <img src="assets/Aperture.png" alt="Aperture" class="aperture-img">
+                    </div>
+                    <div>
+                        <h2 id="issue-count">0 Issues</h2>
+                        <p>Track and manage your project issues</p>
+                    </div>
+                </div>
+                <div class="status-indicators">
+                    <span class="ind-open"><i class="fas fa-circle"></i> Open</span>
+                    <span class="ind-closed"><i class="fas fa-circle"></i> Closed</span>
+                </div>
+            </div>
+
+            <div id="loader" class="loader-container hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <div class="issue-grid" id="issue-grid"></div>
+        </main>
+    </div>
+
+    <div class="modal-overlay hidden" id="issue-modal-overlay">
+        <div class="modal-box" id="modal-content"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
